@@ -1,0 +1,64 @@
+{
+  "id": 2026101001,
+  "name": "U净广告关闭与扫一扫增强",
+  "version": 3,
+  "author": "Local rules",
+  "apps": [
+    {
+      "id": "com.midea.vm.washer",
+      "name": "U净",
+      "groups": [
+        {
+          "key": 2026101001,
+          "name": "广告关闭-首页推广弹窗",
+          "desc": "关闭首页广告弹窗，可独立启用或关闭。",
+          "enable": true,
+          "rules": [
+            {
+              "key": 0,
+              "activityIds": [
+                "com.midea.vm.washer.ui.activity.IndexActivity"
+              ],
+              "matchRoot": true,
+              "fastQuery": true,
+              "action": "clickNode",
+              "actionCd": 1000,
+              "matches": [
+                "[id=\"com.midea.vm.washer:id/advert_img\"][visibleToUser=true]",
+                "[id=\"com.midea.vm.washer:id/close_img\"][clickable=true][visibleToUser=true]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 2026101002,
+          "name": "功能增强-自动打开扫一扫",
+          "desc": "独立开关；首页无广告弹窗且扫一扫入口可见时，等待300毫秒打开扫一扫。每次进入应用最多执行一次，从扫码页返回不重复打开；离开应用再进入后可再次执行。",
+          "enable": true,
+          "rules": [
+            {
+              "key": 0,
+              "activityIds": [
+                "com.midea.vm.washer.ui.activity.IndexActivity"
+              ],
+              "matchRoot": true,
+              "fastQuery": true,
+              "action": "clickNode",
+              "actionDelay": 300,
+              "actionCd": 1000,
+              "actionMaximum": 1,
+              "resetMatch": "app",
+              "matches": [
+                "[id=\"com.midea.vm.washer:id/scan_layout\"][clickable=true][visibleToUser=true]"
+              ],
+              "excludeMatches": [
+                "[id=\"com.midea.vm.washer:id/advert_img\"][visibleToUser=true]",
+                "[id=\"com.midea.vm.washer:id/close_img\"][visibleToUser=true]"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
